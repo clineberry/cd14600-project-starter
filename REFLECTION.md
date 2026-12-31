@@ -28,7 +28,13 @@ transaction types - such as if there were tax related calculations or
 special transactions where an amount needed to be broken into set categories 
 like taxing or discounts, etc.  The trade-off on this one is that it is more 
 code than the if/else for two transaction types, but new transaction types 
-will now be easier to implement.  
+will now be easier to implement. `BalanceStrategy` is the abstract class from 
+which `ExpenseStrategy` and `IncomeStrategy` are derived. The `StrategyRegistry` 
+class provides an easy to manage dictionary to allow mapping of 
+`TransactionCategory` objects to the `BalanceStrategy`-based classes. Putting 
+that registry in the `balance_strategy.py` module makes it easier to maintain. 
+The `BalanceCalculator` class provides the wrapper to calling the set 
+strategy class.
 
 ## Challenges
 My first `get_instance()` used `super().__new__()`, which skipped `__init__` 
@@ -64,6 +70,6 @@ Final Balance = $1375.00
 | `transaction/__init__.py`                 |     0 |    0 |      0 |      0 |  100% |         |
 | `transaction/external_income_transaction.py` |  6 |    0 |      0 |      0 |  100% |         |
 | `transaction/transaction.py`              |    11 |    0 |      2 |      0 |  100% |         |
-| `transaction/transaction_adapter.py`      |     8 |    0 |      0 |      0 |  100% |         |
+| `transaction/transaction_adapter.py`      |    11 |    0 |      0 |      0 |  100% |         |
 | `transaction/transaction_category.py`     |     4 |    0 |      0 |      0 |  100% |         |
 | **TOTAL**                                 | **102** | **0** | **16** | **0** | **100%** |     |

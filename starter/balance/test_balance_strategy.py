@@ -8,7 +8,7 @@ from transaction.transaction import Transaction
 from transaction.transaction_category import TransactionCategory
 
 
-class TestBalanceCalculator(BalanceTestCase):
+class TestBalanceStrategy(BalanceTestCase):
     def test_set_strategy(self):
         calculator = BalanceCalculator(IncomeStrategy())
         calculator.set_strategy(ExpenseStrategy())

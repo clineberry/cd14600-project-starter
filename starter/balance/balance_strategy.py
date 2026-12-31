@@ -23,7 +23,7 @@ class ExpenseStrategy(BalanceStrategy):
 
 class StrategyRegistry:
     """
-    When adding any new strategy, be sure to update the
+    When adding any new strategy, be sure to update
     this dictionary appropriately
     """
     _strategies = {

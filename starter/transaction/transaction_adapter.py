@@ -10,9 +10,16 @@ class TransactionAdapter:
 
     def to_transaction(self):
         """Convert an external transaction to a standard Transaction."""
-        c = next(t for t in TransactionCategory
-                 if t.value.lower() == self.external_transaction.typ.lower()
-                 )
+        try:
+            c = next(t for t in TransactionCategory
+                     if t.value.lower() ==
+                     self.external_transaction.typ.lower()
+                     )
+        except StopIteration:
+            raise ValueError(
+                'External transation of type: '
+                f'{self.external_transaction.typ} is not supported.'
+            )
         return Transaction(
             amount=self.external_transaction.amount,
             category=c

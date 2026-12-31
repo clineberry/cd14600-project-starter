@@ -6,13 +6,13 @@ from transaction.transaction_category import TransactionCategory
 class Transaction:
     """Represents a financial transaction with an amount and category."""
 
-    def __init__(self, amount, category: TransactionCategory):
+    def __init__(self, amount: int | float, category: TransactionCategory):
         self.amount = amount
         self.category = category
 
     def __str__(self):
         return (
-            f"Transaction(${self.amount}, "
+            f"Transaction(${self.amount:.2f}, "
             f"category='{self.category}')"
         )
 

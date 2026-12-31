@@ -14,6 +14,15 @@ class TestTransactionAdapter(unittest.TestCase):
         txn = adapter.to_transaction()
         self.assertEqual(txn, Transaction(500, TransactionCategory.INCOME))
 
+    def test_adapter_raises_with_unsupported_external_type(self):
+        class UnsupportedExternalTransaction():
+            def __init__(self):
+                self.typ = "SomeExternalTransaction"
+        ext_txn = UnsupportedExternalTransaction()
+        adapter = TransactionAdapter(ext_txn)
+        with self.assertRaises(ValueError):
+            adapter.to_transaction()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,7 @@ class TransactionAdapter:
                      )
         except StopIteration:
             raise ValueError(
-                'External transation of type: '
+                'External transaction of type: '
                 f'{self.external_transaction.typ} is not supported.'
             )
         return Transaction(

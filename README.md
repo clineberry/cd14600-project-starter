@@ -11,6 +11,7 @@ transactions, including income from an external freelance platform.
 | Adapter   | `TransactionAdapter` (`transaction/transaction_adapter.py`) |
 | Observer  | `PrintObserver`, `LowBalanceAlertObserver` (`balance/balance_observer.py`) |
 | Strategy  | `IncomeStrategy`, `ExpenseStrategy` (`balance/balance_strategy.py`) |
+| Decorator | `validate_amount` (`balance/validation.py`) |
 
 See [REFLECTION.md](REFLECTION.md) for the reasoning and trade-offs.
 

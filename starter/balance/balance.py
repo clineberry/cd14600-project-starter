@@ -1,6 +1,7 @@
 # balance.py
 
 from balance.balance_strategy import BalanceCalculator, StrategyRegistry
+from balance.validation import validate_amount
 from transaction.transaction import Transaction
 
 
@@ -27,6 +28,7 @@ class Balance:
         """Reset the net balance to zero."""
         self._balance = 0.0
 
+    @validate_amount
     def apply_transaction(self, transaction: Transaction):
         """
         Apply a Transaction object to update the balance

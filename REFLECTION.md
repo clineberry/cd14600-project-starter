@@ -1,6 +1,6 @@
 ## Pattern choices and reasoning
 The four patterns used within this project are **Singleton**, **Adapter**, 
-**Observer** and **Strategy**.  
+**Observer**, **Strategy**, and **Decorator**.  
 
 The **Singleton Pattern** was chosen for the Balance class to ensure there was 
 only one balance register throughout the application execution. 
@@ -34,7 +34,13 @@ class provides an easy to manage dictionary to allow mapping of
 `TransactionCategory` objects to the `BalanceStrategy`-based classes. Putting 
 that registry in the `balance_strategy.py` module makes it easier to maintain. 
 The `BalanceCalculator` class provides the wrapper to calling the set 
-strategy class.
+strategy class.  
+
+The **Decorator Pattern** was utilized to add the wrapper 
+`validate_amount()` which rejects non-positive or non-finite amounts before 
+`Balance.apply_transaction()` changes the balance. It keeps validation separate 
+from balance logic. The trade-off is that an invalid `Transaction` can still 
+be created, and other code that uses one must validate it itself.  
 
 ## Challenges
 My first `get_instance()` used `super().__new__()`, which skipped `__init__` 
@@ -64,12 +70,13 @@ Final Balance = $1375.00
 | Name                                      | Stmts | Miss | Branch | BrPart | Cover | Missing |
 |:------------------------------------------|------:|-----:|-------:|-------:|------:|:--------|
 | `balance/__init__.py`                     |     0 |    0 |      0 |      0 |  100% |         |
-| `balance/balance.py`                      |    35 |    0 |     10 |      0 |  100% |         |
+| `balance/balance.py`                      |    37 |    0 |     10 |      0 |  100% |         |
 | `balance/balance_observer.py`             |    19 |    0 |      2 |      0 |  100% |         |
 | `balance/balance_strategy.py`             |    25 |    0 |      2 |      0 |  100% |         |
+| `balance/validation.py`                   |    11 |    0 |      2 |      0 |  100% |         |
 | `transaction/__init__.py`                 |     0 |    0 |      0 |      0 |  100% |         |
 | `transaction/external_income_transaction.py` |  6 |    0 |      0 |      0 |  100% |         |
 | `transaction/transaction.py`              |    11 |    0 |      2 |      0 |  100% |         |
 | `transaction/transaction_adapter.py`      |    11 |    0 |      0 |      0 |  100% |         |
 | `transaction/transaction_category.py`     |     4 |    0 |      0 |      0 |  100% |         |
-| **TOTAL**                                 | **102** | **0** | **16** | **0** | **100%** |     |
+| **TOTAL**                                 | **124** | **0** | **18** | **0** | **100%** |     |

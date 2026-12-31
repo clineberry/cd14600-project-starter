@@ -54,8 +54,9 @@ class TestLowBalanceAlertObserver(unittest.TestCase):
 
         self.assertEqual(
             output.getvalue(),
-            "Balance has been updated to $150 "
-            f"with an {TransactionCategory.INCOME.value} transaction of $10.\n"
+            "Balance has been updated to $150.00 "
+            f"with an {TransactionCategory.INCOME.value} "
+            "transaction of $10.00.\n"
         )
 
 

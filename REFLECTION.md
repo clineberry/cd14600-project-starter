@@ -1,5 +1,5 @@
 ## Pattern choices and reasoning
-The four patterns used within this project are **Singleton**, **Adapter**, 
+The five patterns used within this project are **Singleton**, **Adapter**, 
 **Observer**, **Strategy**, and **Decorator**.  
 
 The **Singleton Pattern** was chosen for the Balance class to ensure there was 

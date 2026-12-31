@@ -1,35 +1,7 @@
 # balance.py
 
-from abc import ABC, abstractmethod
+from balance.balance_strategy import BalanceCalculator, StrategyRegistry
 from transaction.transaction import Transaction
-from transaction.transaction_category import TransactionCategory
-
-
-class BalanceStrategy(ABC):
-    @abstractmethod
-    def calculate(self, balance, amount):  # pragma: no cover
-        pass
-
-
-class IncomeStrategy(BalanceStrategy):
-    def calculate(self, balance, amount):
-        return balance + amount
-
-
-class ExpenseStrategy(BalanceStrategy):
-    def calculate(self, balance, amount):
-        return balance - amount
-
-
-class BalanceCalculator:
-    def __init__(self, strategy: BalanceStrategy):
-        self._strategy = strategy
-
-    def set_strategy(self, strategy: BalanceStrategy):
-        self._strategy = strategy
-
-    def apply_transaction(self, balance, transaction: Transaction):
-        return self._strategy.calculate(balance, transaction.amount)
 
 
 class Balance:
@@ -37,11 +9,6 @@ class Balance:
 
     _instance = None
     _token = object()
-
-    _strategies = {
-        TransactionCategory.INCOME: IncomeStrategy(),
-        TransactionCategory.EXPENSE: ExpenseStrategy(),
-    }
 
     def __init__(self, token=None):
         """Initialize the balance. Prevent direct instantiation."""
@@ -67,12 +34,7 @@ class Balance:
         Args:
             transaction(Transaction): The transaction to apply.
         """
-        strategy = self._strategies.get(transaction.category)
-        if strategy is None:
-            raise ValueError(
-                "Invalid TransactionCategory supplied: "
-                f"{transaction.category}"
-            )
+        strategy = StrategyRegistry.get_strategy(transaction.category)
         calculator = BalanceCalculator(strategy)
         self._balance = calculator.apply_transaction(
             self._balance,

@@ -5,12 +5,12 @@ The four patterns used within this project are **Singleton**, **Adapter**,
 The **Singleton Pattern** was chosen for the Balance class to ensure there was 
 only one balance register throughout the application execution. 
 `Balance.get_instance()` returns one shared object. The trade-off is **global 
-state**: test must call `reset()`, and registered observers persist unless 
+state**: tests must call `reset()`, and registered observers persist unless 
 removed.  
 
 The **Adapter Pattern** was used because we needed to accommodate transactions 
 that came from external sources and did not conform to the application's 
-internal transaction format. `TransactionAdapter` converst 
+internal transaction format. `TransactionAdapter` converts 
 `ExternalFreelanceIncome` into a `Transaction`, so `Balance` needs no 
 knowledge of external formats. The cost is an extra layer, and a differently 
 shaped source would need its own adapter.  
@@ -58,8 +58,9 @@ Final Balance = $1375.00
 | Name                                      | Stmts | Miss | Branch | BrPart | Cover | Missing |
 |:------------------------------------------|------:|-----:|-------:|-------:|------:|:--------|
 | `balance/__init__.py`                     |     0 |    0 |      0 |      0 |  100% |         |
-| `balance/balance.py`                      |    53 |    0 |     12 |      0 |  100% |         |
+| `balance/balance.py`                      |    35 |    0 |     10 |      0 |  100% |         |
 | `balance/balance_observer.py`             |    19 |    0 |      2 |      0 |  100% |         |
+| `balance/balance_strategy.py`             |    25 |    0 |      2 |      0 |  100% |         |
 | `transaction/__init__.py`                 |     0 |    0 |      0 |      0 |  100% |         |
 | `transaction/external_income_transaction.py` |  6 |    0 |      0 |      0 |  100% |         |
 | `transaction/transaction.py`              |    11 |    0 |      2 |      0 |  100% |         |

@@ -55,12 +55,12 @@ following output:
 Starting Balance = $0.00
 
 Low Balance Alert has been set to $60.00.
-Balance has been updated to $100.0 with an Income transaction of $100.
-Balance has been updated to $50.0 with an Expense transaction of $50.
-ALERT! Balance is below threshold of $60.
-Balance has been updated to $250.0 with an Income transaction of $200.
-Balance has been updated to $175.0 with an Expense transaction of $75.
-Balance has been updated to $1375.0 with an Income transaction of $1200.
+Balance has been updated to $100.00 with an Income transaction of $100.00.
+Balance has been updated to $50.00 with an Expense transaction of $50.00.
+ALERT! Balance is below threshold of $60.00.
+Balance has been updated to $250.00 with an Income transaction of $200.00.
+Balance has been updated to $175.00 with an Expense transaction of $75.00.
+Balance has been updated to $1375.00 with an Income transaction of $1200.00.
 
 Final Balance = $1375.00
 ```
